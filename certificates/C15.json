@@ -1,0 +1,36 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C15",
+  "title": "Theorem 3(c) super-exponential decay of period-wise failure measure mu_i = delta_i/(4*ln phi) -> 0",
+  "data": {
+    "rows": [
+      {
+        "i": 1,
+        "period_failure_measure_lo_dec": "0.121114",
+        "period_failure_measure_hi_dec": "0.121138"
+      },
+      {
+        "i": 2,
+        "period_failure_measure_lo_dec": "0.023078",
+        "period_failure_measure_hi_dec": "0.023078"
+      },
+      {
+        "i": 3,
+        "period_failure_measure_lo_dec": "0.004355",
+        "period_failure_measure_hi_dec": "0.004355"
+      },
+      {
+        "i": 4,
+        "period_failure_measure_lo_dec": "0.000786",
+        "period_failure_measure_hi_dec": "0.000786"
+      },
+      {
+        "i": 5,
+        "period_failure_measure_lo_dec": "0.000137",
+        "period_failure_measure_hi_dec": "0.000137"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "644088d458d34e456955678ec149e081652f33d6591cd8859e6568ea15a7b1d3"
+}

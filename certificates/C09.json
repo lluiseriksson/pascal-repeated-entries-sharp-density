@@ -1,0 +1,71 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C09",
+  "title": "Theorem 2(c) K=4 truncated-union error: <0.42 at {10^3..10^6} and [-1.44,+1.52] inside Thm 2(c) envelope on [10^3,10^6]",
+  "data": {
+    "decade_rows": [
+      {
+        "x": 1000,
+        "K": 4,
+        "union_K_exact": 60,
+        "A1_exact": 64,
+        "Delta_4": 2,
+        "bare_sum_dec": "75.33",
+        "centered_sum_dec": "59.83",
+        "bare_union_abs_err_dec": "15.33",
+        "centered_union_abs_err_dec": "0.16"
+      },
+      {
+        "x": 10000,
+        "K": 4,
+        "union_K_exact": 185,
+        "A1_exact": 199,
+        "Delta_4": 4,
+        "bare_sum_dec": "202.70",
+        "centered_sum_dec": "185.20",
+        "bare_union_abs_err_dec": "17.70",
+        "centered_union_abs_err_dec": "0.20"
+      },
+      {
+        "x": 100000,
+        "K": 4,
+        "union_K_exact": 553,
+        "A1_exact": 592,
+        "Delta_4": 4,
+        "bare_sum_dec": "570.91",
+        "centered_sum_dec": "553.41",
+        "bare_union_abs_err_dec": "17.91",
+        "centered_union_abs_err_dec": "0.41"
+      },
+      {
+        "x": 1000000,
+        "K": 4,
+        "union_K_exact": 1648,
+        "A1_exact": 1732,
+        "Delta_4": 4,
+        "bare_sum_dec": "1665.91",
+        "centered_sum_dec": "1648.41",
+        "bare_union_abs_err_dec": "17.91",
+        "centered_union_abs_err_dec": "0.41"
+      }
+    ],
+    "extrema_rows": [
+      {
+        "x": 5995,
+        "union_K4_exact": 147,
+        "signed_err_lo_dec": "1.5150",
+        "signed_err_hi_dec": "1.5150",
+        "thm2c_upper_env_dec": "1.5487"
+      },
+      {
+        "x": 52325,
+        "union_K4_exact": 406,
+        "signed_err_lo_dec": "-1.4374",
+        "signed_err_hi_dec": "-1.4374",
+        "thm2c_upper_env_dec": "1.5269"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "693449aca99f7b3cf6a1e8a22373eda642a5f6db9e5470fb3e64a0cd31944976"
+}

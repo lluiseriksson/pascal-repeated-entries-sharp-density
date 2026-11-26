@@ -1,0 +1,18 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C01",
+  "title": "Exact zero-float rational brackets for (ln 5)^(1/4), phi, ln(phi), pi, and c_LS = (phi^4/sqrt(5))*ln(phi)",
+  "data": {
+    "ln5_lo": "1.6094379124",
+    "ln5_hi": "1.6094379124",
+    "c_minimax_lo": "1.1263375343",
+    "c_minimax_hi": "1.1263375344",
+    "phi_lo": "1.6180339887",
+    "ln_phi_lo": "0.4812118250",
+    "pi_lo": "3.1415926535",
+    "c_LS_lo": "1.4750333842",
+    "c_LS_hi": "1.4750333842"
+  },
+  "verified": true,
+  "sha256": "a5cc0a5a5ba4e1834327bdb0db7d429f17fb2d4b63b22faf5df7da034dffb11d"
+}

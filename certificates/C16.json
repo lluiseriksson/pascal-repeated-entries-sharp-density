@@ -1,0 +1,22 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C16",
+  "title": "Exact correspondence ledger to Leshem & Sayag arXiv:2611.34736v1 (25 Nov 2026)",
+  "data": {
+    "target_arxiv": "2611.34736v1",
+    "authors": "Amir Leshem and Eitan Sayag",
+    "Prop_3_3_old_H2_exp": "1/6",
+    "Our_ThmA3_H2_exp": "1/12",
+    "Prop_3_3_old_H3_exp": "1/12",
+    "Our_ThmA3_H3_exp": "1/15",
+    "Prop_3_7_old_constant": "2",
+    "Our_ThmA1_global_constant": "113/100",
+    "Our_ThmA2_minimax_limit": "(ln 5)^(1/4) ~ 1.1263375",
+    "Thm_1_2_old_diag_error": "O_k(1) unspecified",
+    "Our_ThmB2_diag_bracket": "[floor(X_k-(3k-1)/2), floor(X_k-(3k-1)/2 + 3(k^2-1)/(64 X_k))]",
+    "Prop_A_1_old_error": "O(1) unspecified; c=(phi^5/5)h(phi^-2)",
+    "Our_ThmC_sharp_law": "{0, 1} for all x >= 3003; c=(phi^4/sqrt(5))*ln(phi)"
+  },
+  "verified": true,
+  "sha256": "5a155a2aad9d9a90a729a02017bbb392128e8acf7ff7a8f74b9f21085c6e4d7c"
+}

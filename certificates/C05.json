@@ -1,0 +1,45 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C05",
+  "title": "Theorem 1(b) exact minimax impossibility certificate below (ln 5)^(1/4) ~ 1.1263375",
+  "data": {
+    "minimax_lo": "1.12633753",
+    "minimax_hi": "1.12633753",
+    "leshem_sayag_constant": "2",
+    "saving_pct_lo": "43.68",
+    "infeasible_candidates": [
+      {
+        "c_cand": "1",
+        "c_cand_4_dec": "1.00000000",
+        "ln5_lo_dec": "1.60943791",
+        "blowup_excess_delta_lo_dec": "0.60943791"
+      },
+      {
+        "c_cand": "11/10",
+        "c_cand_4_dec": "1.46410000",
+        "ln5_lo_dec": "1.60943791",
+        "blowup_excess_delta_lo_dec": "0.09926774"
+      },
+      {
+        "c_cand": "9/8",
+        "c_cand_4_dec": "1.60180664",
+        "ln5_lo_dec": "1.60943791",
+        "blowup_excess_delta_lo_dec": "0.00476416"
+      },
+      {
+        "c_cand": "563/500",
+        "c_cand_4_dec": "1.60750955",
+        "ln5_lo_dec": "1.60943791",
+        "blowup_excess_delta_lo_dec": "0.00119959"
+      },
+      {
+        "c_cand": "112633/100000",
+        "c_cand_4_dec": "1.60939484",
+        "ln5_lo_dec": "1.60943791",
+        "blowup_excess_delta_lo_dec": "0.00002675"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "2256472b42ab7bf48d7884a3fd1e5a617340b6d3aa37685f1513558eaf596ce6"
+}

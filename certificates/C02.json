@@ -1,0 +1,122 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C02",
+  "title": "Exhaustive enumeration of E_2 cap [1, 10^6] (7 elements, max normalized log-ratio < 0.24 < 1.13)",
+  "data": {
+    "limit": 1000000,
+    "count": 7,
+    "elements": [
+      {
+        "a": 120,
+        "A2_a": 1,
+        "left_half_reps": [
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "ratio_upper_dec": "0.000000"
+      },
+      {
+        "a": 210,
+        "A2_a": 2,
+        "left_half_reps": [
+          [
+            21,
+            2
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        "ratio_upper_dec": "0.147506"
+      },
+      {
+        "a": 1540,
+        "A2_a": 3,
+        "left_half_reps": [
+          [
+            56,
+            2
+          ],
+          [
+            22,
+            3
+          ]
+        ],
+        "ratio_upper_dec": "0.177855"
+      },
+      {
+        "a": 3003,
+        "A2_a": 4,
+        "left_half_reps": [
+          [
+            78,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            14,
+            6
+          ]
+        ],
+        "ratio_upper_dec": "0.207922"
+      },
+      {
+        "a": 7140,
+        "A2_a": 5,
+        "left_half_reps": [
+          [
+            120,
+            2
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "ratio_upper_dec": "0.220469"
+      },
+      {
+        "a": 11628,
+        "A2_a": 6,
+        "left_half_reps": [
+          [
+            153,
+            2
+          ],
+          [
+            19,
+            5
+          ]
+        ],
+        "ratio_upper_dec": "0.234069"
+      },
+      {
+        "a": 24310,
+        "A2_a": 7,
+        "left_half_reps": [
+          [
+            221,
+            2
+          ],
+          [
+            17,
+            8
+          ]
+        ],
+        "ratio_upper_dec": "0.237615"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "a418e74ec1331ca7033ba43c3b2668df7d20e0348add8f2581cb02356eb1ab95"
+}

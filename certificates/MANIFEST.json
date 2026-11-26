@@ -1,0 +1,87 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "count": 16,
+  "certificates": [
+    {
+      "id": "C01",
+      "title": "Exact zero-float rational brackets for (ln 5)^(1/4), phi, ln(phi), pi, and c_LS = (phi^4/sqrt(5))*ln(phi)",
+      "sha256": "a5cc0a5a5ba4e1834327bdb0db7d429f17fb2d4b63b22faf5df7da034dffb11d"
+    },
+    {
+      "id": "C02",
+      "title": "Exhaustive enumeration of E_2 cap [1, 10^6] (7 elements, max normalized log-ratio < 0.24 < 1.13)",
+      "sha256": "a418e74ec1331ca7033ba43c3b2668df7d20e0348add8f2581cb02356eb1ab95"
+    },
+    {
+      "id": "C03",
+      "title": "Theorem 1(a) certified medium-range bound ell in [2.62, 400] via A_2(x) <= 3 + P_4(x) (all ratios < 1.13)",
+      "sha256": "ff7e25ccb865142de4edaf361ca100a254074fde5aa996e7109479c747bc7b29"
+    },
+    {
+      "id": "C04",
+      "title": "Theorem 1(a) contiguous Remond-cutoff certification D=4..15 (ell in [400, 105400]) + ell>=105400 lock < 1.13",
+      "sha256": "16e1bc86ad54bffee26d80246845c885fd5b3ddba1cdb428dbe31fdaec36b578"
+    },
+    {
+      "id": "C05",
+      "title": "Theorem 1(b) exact minimax impossibility certificate below (ln 5)^(1/4) ~ 1.1263375",
+      "sha256": "2256472b42ab7bf48d7884a3fd1e5a617340b6d3aa37685f1513558eaf596ce6"
+    },
+    {
+      "id": "C06",
+      "title": "Theorem 1(c) Bombieri-Pila effective exponent sharpening: H=2 (1/6 -> 1/12), H=3 (1/12 -> 1/15)",
+      "sha256": "34f38a64d13fdc31d1d6ff9aa90737b8b11f9fea2edff36df72cb6934a81e011"
+    },
+    {
+      "id": "C07",
+      "title": "Theorem 2(a) exact centered falling-factorial two-sided sandwich verified for 2<=k<=12, 2k<=n<=2k+25",
+      "sha256": "07db35ad195c45b4a48f2f68655efe78f00495487632205b81016d4c70675f0e"
+    },
+    {
+      "id": "C08",
+      "title": "Theorem 2(b) exact non-asymptotic diagonal counting bracket verified across 30 (k, x) pairs",
+      "sha256": "64e4a8025c31b12e914f2b2e0dc2cb23545367316dc9fae633dd855cadc45d34"
+    },
+    {
+      "id": "C09",
+      "title": "Theorem 2(c) K=4 truncated-union error: <0.42 at {10^3..10^6} and [-1.44,+1.52] inside Thm 2(c) envelope on [10^3,10^6]",
+      "sha256": "693449aca99f7b3cf6a1e8a22373eda642a5f6db9e5470fb3e64a0cd31944976"
+    },
+    {
+      "id": "C10",
+      "title": "Exact finite collision witnesses J(2,3)=3, J(2,4)=1, J(3,4)=0, J(2,5)=2 and Delta_5(10^6)=6",
+      "sha256": "40ad7063d1f2fc7edee5af6315540884caddb0656908e50c5a0fec7186acaa8e"
+    },
+    {
+      "id": "C11",
+      "title": "Theorem 3(a) exact Lucas identities 5*n_i=L_{4i+5}-1, 5*k_i=L_{4i+3}-4, 5*m_i=L_{4i+4}+3 for i=1..20",
+      "sha256": "18199efc65b2b1bdec6cf20191cef9dc30eae9abf77719663449d6794b62e36c"
+    },
+    {
+      "id": "C12",
+      "title": "Theorem 3(b) exact Q(sqrt(5)) identity (phi^5/5)*h(phi^-2) = (phi^4/sqrt(5))*ln(phi) = ((3/2)+(7/10)sqrt(5))*ln(phi)",
+      "sha256": "ef470372335e0c59ea49bc05b3c20fc75a2fa6493da47f46274084e7c4b93407"
+    },
+    {
+      "id": "C13",
+      "title": "Theorem 3(c) exact three-term Robbins-Stirling expansion of log(b_i) verified for i=1..5",
+      "sha256": "5dba39ed2f6583fede233cb704e5a95fbd537752f0af9f039ad4a2417e91c914"
+    },
+    {
+      "id": "C14",
+      "title": "Theorem 3(c) exact sharp {0,1}-valued Lind-Singmaster counting law for ALL x >= 3003 (incl. certified i>=6 bound)",
+      "sha256": "cc3ce46af2b5aef72d85843889980a71043fd69f413283ea039c11977e3eeb84"
+    },
+    {
+      "id": "C15",
+      "title": "Theorem 3(c) super-exponential decay of period-wise failure measure mu_i = delta_i/(4*ln phi) -> 0",
+      "sha256": "644088d458d34e456955678ec149e081652f33d6591cd8859e6568ea15a7b1d3"
+    },
+    {
+      "id": "C16",
+      "title": "Exact correspondence ledger to Leshem & Sayag arXiv:2611.34736v1 (25 Nov 2026)",
+      "sha256": "5a155a2aad9d9a90a729a02017bbb392128e8acf7ff7a8f74b9f21085c6e4d7c"
+    }
+  ],
+  "manifest_sha256": "16ea5a22fb4a2ad0dec3ce4121b0be8adb85d1a776a40e667c2fbdbc3a55aed5"
+}

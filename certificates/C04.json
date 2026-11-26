@@ -1,0 +1,122 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C04",
+  "title": "Theorem 1(a) contiguous Remond-cutoff certification D=4..15 (ell in [400, 105400]) + ell>=105400 lock < 1.13",
+  "data": {
+    "target_constant": "113/100",
+    "asymptotic_minimax_upper": "1.12633753",
+    "regime3_offset_const_hi": "-4.888510",
+    "handoffs": [
+      {
+        "D": 4,
+        "ell_range": [
+          400,
+          915
+        ],
+        "tail_coeff_at_top_dec": "1.100081",
+        "rem_log_exp_hi_dec": "314.5572"
+      },
+      {
+        "D": 5,
+        "ell_range": [
+          915,
+          1995
+        ],
+        "tail_coeff_at_top_dec": "1.113969",
+        "rem_log_exp_hi_dec": "909.1092"
+      },
+      {
+        "D": 6,
+        "ell_range": [
+          1995,
+          3775
+        ],
+        "tail_coeff_at_top_dec": "1.119876",
+        "rem_log_exp_hi_dec": "1989.5890"
+      },
+      {
+        "D": 7,
+        "ell_range": [
+          3775,
+          6505
+        ],
+        "tail_coeff_at_top_dec": "1.122691",
+        "rem_log_exp_hi_dec": "3768.4804"
+      },
+      {
+        "D": 8,
+        "ell_range": [
+          6505,
+          10475
+        ],
+        "tail_coeff_at_top_dec": "1.124176",
+        "rem_log_exp_hi_dec": "6496.8782"
+      },
+      {
+        "D": 9,
+        "ell_range": [
+          10475,
+          16010
+        ],
+        "tail_coeff_at_top_dec": "1.124958",
+        "rem_log_exp_hi_dec": "10464.4960"
+      },
+      {
+        "D": 10,
+        "ell_range": [
+          16010,
+          23480
+        ],
+        "tail_coeff_at_top_dec": "1.125435",
+        "rem_log_exp_hi_dec": "15999.6691"
+      },
+      {
+        "D": 11,
+        "ell_range": [
+          23480,
+          33290
+        ],
+        "tail_coeff_at_top_dec": "1.125734",
+        "rem_log_exp_hi_dec": "23469.3564"
+      },
+      {
+        "D": 12,
+        "ell_range": [
+          33290,
+          45885
+        ],
+        "tail_coeff_at_top_dec": "1.125933",
+        "rem_log_exp_hi_dec": "33279.1415"
+      },
+      {
+        "D": 13,
+        "ell_range": [
+          45885,
+          61750
+        ],
+        "tail_coeff_at_top_dec": "1.126081",
+        "rem_log_exp_hi_dec": "45873.2333"
+      },
+      {
+        "D": 14,
+        "ell_range": [
+          61750,
+          81400
+        ],
+        "tail_coeff_at_top_dec": "1.126168",
+        "rem_log_exp_hi_dec": "61734.4662"
+      },
+      {
+        "D": 15,
+        "ell_range": [
+          81400,
+          105400
+        ],
+        "tail_coeff_at_top_dec": "1.126234",
+        "rem_log_exp_hi_dec": "81384.3007"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "16e1bc86ad54bffee26d80246845c885fd5b3ddba1cdb428dbe31fdaec36b578"
+}

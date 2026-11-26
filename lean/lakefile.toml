@@ -1,0 +1,6 @@
+name = "pascal_sharp_density"
+version = "1.0.0"
+defaultTargets = ["PascalSharpDensity"]
+
+[[lean_lib]]
+name = "PascalSharpDensity"

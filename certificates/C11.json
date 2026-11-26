@@ -1,0 +1,45 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C11",
+  "title": "Theorem 3(a) exact Lucas identities 5*n_i=L_{4i+5}-1, 5*k_i=L_{4i+3}-4, 5*m_i=L_{4i+4}+3 for i=1..20",
+  "data": {
+    "verified_i_range": [
+      1,
+      20
+    ],
+    "first_five": [
+      {
+        "i": 1,
+        "n_i": 15,
+        "k_i": 5,
+        "m_i": 10
+      },
+      {
+        "i": 2,
+        "n_i": 104,
+        "k_i": 39,
+        "m_i": 65
+      },
+      {
+        "i": 3,
+        "n_i": 714,
+        "k_i": 272,
+        "m_i": 442
+      },
+      {
+        "i": 4,
+        "n_i": 4895,
+        "k_i": 1869,
+        "m_i": 3026
+      },
+      {
+        "i": 5,
+        "n_i": 33552,
+        "k_i": 12815,
+        "m_i": 20737
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "18199efc65b2b1bdec6cf20191cef9dc30eae9abf77719663449d6794b62e36c"
+}

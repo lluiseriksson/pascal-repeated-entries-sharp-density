@@ -1,0 +1,109 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C08",
+  "title": "Theorem 2(b) exact non-asymptotic diagonal counting bracket verified across 30 (k, x) pairs",
+  "data": {
+    "count": 30,
+    "max_bracket_width": 1,
+    "samples": [
+      {
+        "k": 2,
+        "x": 1000,
+        "exact_count": 42,
+        "lower_bound": 42,
+        "upper_bound": 42,
+        "width": 0
+      },
+      {
+        "k": 2,
+        "x": 10000,
+        "exact_count": 138,
+        "lower_bound": 138,
+        "upper_bound": 138,
+        "width": 0
+      },
+      {
+        "k": 2,
+        "x": 100000,
+        "exact_count": 444,
+        "lower_bound": 444,
+        "upper_bound": 444,
+        "width": 0
+      },
+      {
+        "k": 2,
+        "x": 1000000,
+        "exact_count": 1411,
+        "lower_bound": 1411,
+        "upper_bound": 1411,
+        "width": 0
+      },
+      {
+        "k": 2,
+        "x": 10000000,
+        "exact_count": 4469,
+        "lower_bound": 4469,
+        "upper_bound": 4469,
+        "width": 0
+      },
+      {
+        "k": 2,
+        "x": 100000000,
+        "exact_count": 14139,
+        "lower_bound": 14139,
+        "upper_bound": 14139,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 1000,
+        "exact_count": 14,
+        "lower_bound": 14,
+        "upper_bound": 14,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 10000,
+        "exact_count": 35,
+        "lower_bound": 35,
+        "upper_bound": 35,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 100000,
+        "exact_count": 80,
+        "lower_bound": 80,
+        "upper_bound": 80,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 1000000,
+        "exact_count": 177,
+        "lower_bound": 177,
+        "upper_bound": 177,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 10000000,
+        "exact_count": 387,
+        "lower_bound": 387,
+        "upper_bound": 387,
+        "width": 0
+      },
+      {
+        "k": 3,
+        "x": 100000000,
+        "exact_count": 839,
+        "lower_bound": 839,
+        "upper_bound": 839,
+        "width": 0
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "64e4a8025c31b12e914f2b2e0dc2cb23545367316dc9fae633dd855cadc45d34"
+}

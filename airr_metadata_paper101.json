@@ -1,0 +1,21 @@
+{
+  "paper_number": 101,
+  "paper_id": "paper101-pascal-repeated-entries-sharp-density",
+  "title": "Minimax Constant Collapse, Centered Diagonal Sandwiches, and Sharp Binary Lind-Singmaster Counting for Repeated Entries in Pascal's Triangle",
+  "authors": ["Lluis Eriksson"],
+  "primary_subject": "Number Theory",
+  "subjects": ["Number Theory", "Combinatorics", "Analysis"],
+  "keywords": [
+    "Pascal's triangle",
+    "Singmaster conjecture",
+    "binomial coefficients",
+    "Remond theorem",
+    "Lind-Singmaster Fibonacci family",
+    "Lean 4"
+  ],
+  "target_reference": "https://arxiv.org/abs/2611.34736",
+  "repo_url": "https://github.com/lluiseriksson/pascal-repeated-entries-sharp-density",
+  "license_manuscript": "CC-BY-4.0",
+  "license_code": "MIT",
+  "protocol": "PASCAL-SHARP-DENSITY-1.0"
+}

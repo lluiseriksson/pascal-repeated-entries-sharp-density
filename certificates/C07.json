@@ -1,0 +1,16 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C07",
+  "title": "Theorem 2(a) exact centered falling-factorial two-sided sandwich verified for 2<=k<=12, 2k<=n<=2k+25",
+  "data": {
+    "pairs_verified": 286,
+    "k_range": [
+      2,
+      12
+    ],
+    "universal_root_coeff": "3/64",
+    "asymptotic_root_coeff": "1/24"
+  },
+  "verified": true,
+  "sha256": "07db35ad195c45b4a48f2f68655efe78f00495487632205b81016d4c70675f0e"
+}

@@ -1,0 +1,44 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C03",
+  "title": "Theorem 1(a) certified medium-range bound ell in [2.62, 400] via A_2(x) <= 3 + P_4(x) (all ratios < 1.13)",
+  "data": {
+    "target_constant": "113/100",
+    "subintervals": [
+      {
+        "ell_interval": "[2.62, 3.00]",
+        "ratio_upper_dec": "0.915993"
+      },
+      {
+        "ell_interval": "[3.00, 4.00]",
+        "ratio_upper_dec": "0.784896"
+      },
+      {
+        "ell_interval": "[4.00, 6.00]",
+        "ratio_upper_dec": "0.566881"
+      },
+      {
+        "ell_interval": "[6.00, 10.00]",
+        "ratio_upper_dec": "0.471573"
+      },
+      {
+        "ell_interval": "[10.00, 20.00]",
+        "ratio_upper_dec": "0.528885"
+      },
+      {
+        "ell_interval": "[20.00, 50.00]",
+        "ratio_upper_dec": "0.664786"
+      },
+      {
+        "ell_interval": "[50.00, 150.00]",
+        "ratio_upper_dec": "0.874908"
+      },
+      {
+        "ell_interval": "[150.00, 400.00]",
+        "ratio_upper_dec": "1.118034"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "ff7e25ccb865142de4edaf361ca100a254074fde5aa996e7109479c747bc7b29"
+}

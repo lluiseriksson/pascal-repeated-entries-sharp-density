@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\bfseries Minimax Constant Collapse, Centered Diagonal Sandwiches, and Sharp Binary Lind--Singmaster Counting for Repeated Entries in Pascal's Triangle}
+
+\author{Lluis Eriksson\thanks{Independent Researcher. Manuscript and figures licensed under CC-BY-4.0; Lean~4 formalization, exact zero-float rational verification scripts, and SHA-256 certificates licensed under MIT. Source repository: \url{https://github.com/lluiseriksson/pascal-repeated-entries-sharp-density}.}}
+
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sharpen all three main quantitative pillars of the recent analysis of repeated entries in Pascal's triangle by Leshem and Sayag~\cite{LeshemSayag2026} (\texttt{arXiv:2611.34736v1}), where $E_H=\{a\ge 3 : N(a)>2H\}$ and $A_H(x)=\#(E_H\cap[1,x])$.
+
+First (Theorem~\ref{thm:remond-minimax}), we collapse the exponent constant in Leshem and Sayag's global bound $A_H(x)\le A_2(x)\le \exp(2\log x/(\log\log x)^{1/4})$ (Proposition~3.7 of~\cite{LeshemSayag2026}) uniformly for \emph{all} $x\ge 3$ and $H\ge 2$ from $2$ down to $\frac{113}{100}=1.13$, and asymptotically to $(\ln 5)^{1/4}=1.1263375\ldots$ (a $43.68\%$ reduction in the exponent), using only their own ingredients: $J(2,3)=3$, $J(2,4)=1$, R\'emond's $5^{s^4-64}$ bound, and exact enumeration of $E_2\cap[1,10^6]$. Moreover, we prove the exact minimax theorem $\lim_{x\to\infty}\frac{(\log\log x)^{1/4}}{\log x}\min_{D\ge 4}\log U_{\mathrm{Rem}}(x;D)=(\ln 5)^{1/4}$, showing that $(\ln 5)^{1/4}$ is the unimprovable limit of the R\'emond-versus-diagonal trade-off (any $c<(\ln 5)^{1/4}$ causes super-exponential blowup). Independently, excluding the four effectively solved collision pairs $\{(2,3),(2,4),(3,4),(2,5)\}$ halves their effective Bombieri--Pila exponent (Proposition~3.3) for $A_2(x)$ from $1/6$ to $1/12$ (and improves $A_3(x)$ from $1/12$ to $1/15$).
+
+Second (Theorem~\ref{thm:centered-sandwich}), we prove the universal Stirling-centered falling-factorial sandwich $\max\!\big(m^k(1-\frac{k(k^2-1)}{24m^2}),\,(m-\frac{3(k^2-1)}{64m})^k\big)\le (n)_k < m^k$ ($m=n-\frac{k-1}{2}$) for all $k\ge 2$ and $n\ge 2k$. This yields the zero-unknown-constant counting bracket $\lfloor X_k-\frac{3k-1}{2}\rfloor\le\#(T_k\cap[1,x])\le\lfloor X_k-\frac{3k-1}{2}+\frac{3(k^2-1)}{64 X_k}\rfloor$ ($X_k=(k!x)^{1/k}$) and eliminates the systematic $-\frac{3}{4}(K-1)(K+2)$ bias from the expansion of $A_1(x)$ in Theorem~1.2 of~\cite{LeshemSayag2026} (cutting $K=4$ truncated-union errors from $15.33$--$17.91$ down to $0.16$--$0.41$ at the decades $\{10^3,10^4,10^5,10^6\}$, and keeping the full-interval error on $[10^3,10^6]$ inside $[-1.44,+1.52]$, strictly within Theorem~\ref{thm:centered-sandwich}(c)'s envelope).
+
+Third (Theorem~\ref{thm:lind-singmaster}), for the Lind--Singmaster Fibonacci family $\mathcal{F}=\{b_i\}_{i\ge 1}$, we prove the exact Lucas identities $5n_i=L_{4i+5}-1$, $5k_i=L_{4i+3}-4$, $5(n_i-k_i)=L_{4i+4}+3$, collapse Leshem and Sayag's entropy constant $c=\frac{\varphi^5}{5}h(\varphi^{-2})$ in $\mathbb{Q}(\sqrt{5})$ to $c=\frac{\varphi^4}{\sqrt{5}}\ln\varphi\approx 1.4750334$, derive the three-term Robbins--Stirling law $\log b_i=c\varphi^{4i}-2i\ln\varphi-\frac{1}{2}\ln\frac{2\pi\varphi^4}{5}+O(\varphi^{-4i})$, and sharpen Proposition~A.1's unspecified $O(1)$ error to the exact binary law $\#(\mathcal{F}\cap[1,x])-\lfloor\frac{\log\log x-\log c}{4\log\varphi}\rfloor\in\{0,1\}$ for \emph{every} real $x\ge 3003$, with $100\%$ asymptotic density of exact floor equality on the $\log\log x$ scale. Core algebraic theorems are constructively formalized in Lean~4.35.0 ($17/17$ theorems, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, $0$ warnings) and cross-checked by an AST-audited zero-float verifier ($16/16$ SHA-256 certificates, $56/56$ pytest tests).
+\end{abstract}
+
+\section{Introduction and Summary of Sharp Improvements}
+\label{sec:intro}
+
+Let $N(a)=\#\{(n,k)\in\mathbb{N}^2 : 1\le k<n,\ \binom{n}{k}=a\}$ be the multiplicity of an integer $a>1$ in Pascal's triangle, and let $M(a)=\#\{(n,k)\in\mathbb{N}^2 : 2\le k\le n/2,\ \binom{n}{k}=a\}$ count its nontrivial left-half representations. Singmaster's conjecture~\cite{Singmaster1971,Abbott1974,Kane2007,MRSTT2022} asserts that $N(a)=O(1)$, while the largest known multiplicity is $N(3003)=8$ and the infinite Fibonacci family of Lind and Singmaster~\cite{Lind1968,Singmaster1975} exhibits infinitely many values with $N(a)\ge 6$.
+
+Recently, Leshem and Sayag~\cite{LeshemSayag2026} studied the exceptional sets $E_H=\{a\ge 3 : N(a)>2H\}$, their counting functions $A_H(x)=\#(E_H\cap[1,x])$, and their Dirichlet series $D_H(s)=\sum_{a\in E_H}a^{-s}$, proving three flagship quantitative results:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Higher exceptional sets ($H\ge 2$):} Using Bombieri--Pila~\cite{BombieriPila1989}, they obtain $A_H(x)\ll_{H,\varepsilon} x^{1/(H(H+1))+\varepsilon}$ (Proposition~3.3), and using R\'emond's effective bound for rational points on curves of genus $\ge 2$~\cite{Remond2010,BeukersShoreyTijdeman1999} with cutoff $D=\lfloor(\frac{\log\log x}{2\log 5})^{1/4}\rfloor$, they prove $A_H(x)\le A_2(x)\le\exp\!\big(\frac{2\log x}{(\log\log x)^{1/4}}\big)$ for all $x\ge 3$ (Proposition~3.7), establishing $\lambda(E_H)=0$.
+\item \textbf{First exceptional set ($H=1$):} Using the crude diagonal enclosure $(n-k+1)^k/k!\le\binom{n}{k}\le n^k/k!$, they prove $\#(T_k\cap[1,x])=(k!x)^{1/k}+O_k(1)$ and deduce $A_1(x)=\sum_{k=2}^K(k!x)^{1/k}+O_K(x^{1/(K+1)})$ for every fixed $K\ge 2$ (Theorem~1.2 / Proposition~4.1).
+\item \textbf{Lind--Singmaster lower bound:} For $\mathcal{F}=\{b_i\}_{i\ge 1}$ with $b_i=\binom{F_{2i+2}F_{2i+3}}{F_{2i}F_{2i+3}}$, they prove $\#(\mathcal{F}\cap[1,x])=\frac{\log\log x}{4\log\varphi}+O(1)$ with constant $c=\frac{\varphi^5}{5}h(\varphi^{-2})$ (Appendix~A, Proposition~A.1).
+\end{enumerate}
+
+In this paper we sharpen every single one of these three pillars to its exact analytic or minimax limit, summarized in Table~\ref{tab:overview}.
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison between Leshem \& Sayag~\cite{LeshemSayag2026} (\texttt{arXiv:2611.34736v1}) and our sharpened bounds. All rational certificates are verified with zero floating-point arithmetic under protocol \texttt{PASCAL-SHARP-DENSITY-1.0}.}
+\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Target in~\cite{LeshemSayag2026}} & \textbf{Leshem--Sayag Bound} & \textbf{Our Sharpened Bound} & \textbf{Ref.\ / Cert.} \\
+\midrule
+Prop.~3.7 ($A_2$, $\forall x\ge 3$) & $\exp(2\log x/(\log\log x)^{1/4})$ & $\exp(\frac{113}{100}\log x/(\log\log x)^{1/4})$ ($43.5\%$ cut) & Thm.~\ref{thm:remond-minimax}(a), \texttt{C02}--\texttt{C04} \\
+Prop.~3.7 asymptotic & Constant $2$ & Exact minimax $(\ln 5)^{1/4}\approx 1.1263$ ($43.7\%$ cut) & Thm.~\ref{thm:remond-minimax}(b), \texttt{C05} \\
+Prop.~3.3 ($H=2$) & $A_2(x)\ll_\varepsilon x^{1/6+\varepsilon}$ & $A_2(x)\ll_\varepsilon x^{1/12+\varepsilon}$ ($2\times$ sharper) & Thm.~\ref{thm:remond-minimax}(c), \texttt{C06} \\
+Prop.~3.3 ($H=3$) & $A_3(x)\ll_\varepsilon x^{1/12+\varepsilon}$ & $A_3(x)\ll_\varepsilon x^{1/15+\varepsilon}$ & Thm.~\ref{thm:remond-minimax}(c), \texttt{C06} \\
+Prop.~4.1 ($\#(T_k)$) & $(k!x)^{1/k}+O_k(1)$ & $[\lfloor X_k-\frac{3k-1}{2}\rfloor,\lfloor X_k-\frac{3k-1}{2}+\frac{3(k^2-1)}{64 X_k}\rfloor]$ & Thm.~\ref{thm:centered-sandwich}(b), \texttt{C07}--\texttt{C08} \\
+Thm.~1.2 ($K=4$ union) & Bias $15.3$--$17.9$ on $[10^3,10^6]$ & Centered $+\Delta_4$: $[-1.44,+1.52]$ ($<0.42$ at $10^k$) & Thm.~\ref{thm:centered-sandwich}(c), \texttt{C09}--\texttt{C10} \\
+Prop.~A.1 constant $c$ & $\frac{\varphi^5}{5}h(\varphi^{-2})$ & $\frac{\varphi^4}{\sqrt{5}}\ln\varphi=(\frac{3}{2}+\frac{7}{10}\sqrt{5})\ln\varphi$ & Thm.~\ref{thm:lind-singmaster}(b), \texttt{C12} \\
+Prop.~A.1 ($\#(\mathcal{F})$) & $\frac{\log\log x}{4\log\varphi}+O(1)$ & $\lfloor\frac{\log\log x-\log c}{4\log\varphi}\rfloor+\{0,1\}$ ($\forall x\ge 3003$) & Thm.~\ref{thm:lind-singmaster}(c), \texttt{C13}--\texttt{C15} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem 1: Global Constant Collapse and Minimax Optimality for \texorpdfstring{$A_H(x)$}{A\_H(x)}}
+\label{sec:thm1}
+
+Recall from~\cite{LeshemSayag2026} that for $K\ge 2$, $P_K(x):=\#\{(n,k)\in\mathbb{N}^2 : K\le k\le n/2,\ \binom{n}{k}\le x\}\le\sum_{k=K}^{\lfloor\log_2 x\rfloor} k x^{1/k}$, and for $2\le r<s$, $J(r,s):=\#\{(u,v)\in\mathbb{N}^2 : u\ge 2r,\ v\ge 2s,\ \binom{u}{r}=\binom{v}{s}\}$. For $(r,s)\notin\{(2,3),(2,4)\}$, the curve $F_{r,s}(U,V)=s!(U)_r-r!(V)_s=0$ is absolutely irreducible of degree $s$ and genus $\ge 2$ with coefficients bounded by $M=r!s!$~\cite{BeukersShoreyTijdeman1999,LeshemSayag2026}, so R\'emond's bound~\cite[Prop.~10.1]{Remond2010} gives
+\begin{equation}
+\label{eq:remond-raw}
+J(r,s) \le \exp\!\Big(5^{s^4-64}(\log M)\log(\log M + 2)\Big) \le \exp\!\big(4 s^3\,5^{s^4-64}\big) \qquad (s\ge 4),
+\end{equation}
+since $\log M < 2\log(s!) \le 2s\log s < 2s^2$ and $\log(\log M + 2)\le 2\log(2s)\le 2s$. In Proposition~3.7 of~\cite{LeshemSayag2026}, two sources of slack inflated the exponent constant from $(\ln 5)^{1/4}\approx 1.1263$ to $2$: (i)~discarding the factor $5^{-64}\approx 5.42\times 10^{-45}$ in~\eqref{eq:remond-raw}, and (ii)~forcing $5^{D^4}\le\sqrt{\log x}$ via $D=\lfloor(\frac{\ell}{2\ln 5})^{1/4}\rfloor$, which sacrifices an entire factor of $2^{1/4}$ inside the exponent. Retaining both yields an all-$x\ge 3$ constant within $0.33\%$ of the exact minimax limit.
+
+\begin{theorem}[Global constant collapse, minimax optimality, and Bombieri--Pila sharpening]
+\label{thm:remond-minimax}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Uniform all-$x\ge 3$ constant collapse)} For every integer $H\ge 2$ and every real $x\ge 3$,
+\begin{equation}
+\label{eq:a2-113}
+A_H(x) \le A_2(x) \le \exp\!\left(\frac{113}{100}\,\frac{\log x}{(\log\log x)^{1/4}}\right),
+\end{equation}
+and asymptotically
+\begin{equation}
+\label{eq:a2-limsup}
+\limsup_{x\to\infty}\frac{(\log\log x)^{1/4}}{\log x}\log A_2(x) \le (\ln 5)^{1/4} = 1.1263375343\ldots
+\end{equation}
+(a $43.68\%$ reduction relative to the constant $2$ of~\cite[Prop.~3.7]{LeshemSayag2026}).
+\item \textbf{(Exact minimax optimality of $(\ln 5)^{1/4}$)} Define the R\'emond-versus-diagonal upper-bound functional $U_{\mathrm{Rem}}(x;D):=\exp(5^{D^4-64}) + x^{1/(D+1)}$ ($D\in\mathbb{Z}_{\ge 4}$). Then
+\begin{equation}
+\label{eq:minimax-limit}
+\lim_{x\to\infty}\frac{(\log\log x)^{1/4}}{\log x}\min_{D\ge 4}\log U_{\mathrm{Rem}}(x;D) = (\ln 5)^{1/4}.
+\end{equation}
+In particular, any cutoff sequence $D(x)$ achieving $x^{1/(D(x)+1)}\le\exp(c\log x/(\log\log x)^{1/4})$ with fixed $c<(\ln 5)^{1/4}$ forces $\log U_{\mathrm{Rem}}(x;D(x)) \ge 5^{-64}(\log x)^{1+\delta/2}\gg\log x$ for $\delta=(\ln 5)/c^4-1>0$ (core algebraic scaling step in Lean~4: \nolinkurl{minimax_remond_excess_pos}).
+\item \textbf{(Effective Bombieri--Pila exponent sharpening)} Incorporating the four completely solved pairs $(2,3),(2,4),(3,4),(2,5)$~\cite{Avanesov1966,deWeger1996,deWeger1997,Pinter1995,Bugeaud2008} improves the effective Bombieri--Pila bound of~\cite[Prop.~3.3]{LeshemSayag2026} (without R\'emond's theorem) to
+\begin{equation}
+\label{eq:bp-sharp}
+A_2(x) \ll_\varepsilon x^{1/12+\varepsilon} \qquad\text{and}\qquad A_3(x) \ll_\varepsilon x^{1/15+\varepsilon}
+\end{equation}
+(cutting the $A_2$ exponent by a factor of $2$ from $1/6$ to $1/12$, and $A_3$ from $1/12$ to $1/15$; Lean~4: \nolinkurl{bombieri_pila_H2_exponent_halved}, \nolinkurl{bombieri_pila_H3_exponent_improved}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $L:=\log x$, $\ell:=\log L=\log\log x$, and $T:=L/\ell^{1/4}$. Since $E_H\subseteq E_2$ for all $H\ge 2$, it suffices to bound $A_2(x)$ across three exhaustive regimes.
+
+\emph{Regime I ($3\le x\le 10^6$).} Direct exhaustive enumeration of all left-half binomial coefficients $\binom{n}{k}\le 10^6$ ($2\le k\le n/2$; Certificate~\texttt{C02}, with the first five binomial identities also verified in Lean~4 by \nolinkurl{first_e2_collisions_exact}) establishes
+\[
+E_2\cap[1,10^6] = \{120,\ 210,\ 1540,\ 3003,\ 7140,\ 11628,\ 24310\}.
+\]
+For $3\le x<120$, $A_2(x)=0$ so~\eqref{eq:a2-113} is trivial. On $[120,10^6]$, $L\ge\ln 120>4.78$, and $L\mapsto (\log L)^{1/4}/L$ is strictly decreasing on $[e^{1/4},\infty)$, while $A_2(x)$ is piecewise constant with jumps only at elements of $E_2$. Hence $\max_{120\le x\le 10^6}\frac{\ell^{1/4}\log\max(1,A_2(x))}{L}$ is attained at one of the $7$ jump points; Certificate~\texttt{C02} verifies that its maximum is $<0.238<\frac{113}{100}$ (attained at $a=24310$, $A_2=7$).
+
+\emph{Regime II ($10^6\le x\le\exp(e^{400})$, so $\ell\in[\ln\ln 10^6,400]\subset[2.62,400]$).} Every $a\in E_2$ has $M(a)\ge 2$. Either both smallest left-half indices lie in $\{2,3\}$ (at most $J(2,3)=3$ values by Avanesov~\cite{Avanesov1966}), or $a$ has an index $k\ge 4$. Hence $A_2(x)\le 3+P_4(x)$. Separating $k=4$ from $k\ge 5$ in Lemma~2.1 of~\cite{LeshemSayag2026} gives
+\[
+3 + P_4(x) \le 3 + 4 x^{1/4} + (\log_2 x)^2 x^{1/5} \le \Big(7 + (L/\ln 2)^2 e^{-L/20}\Big) e^{L/4}.
+\]
+Because $L\mapsto L^2 e^{-L/20}$ attains its unique global maximum on $(0,\infty)$ at $L=40$ with value $1600 e^{-2}$, the prefactor is uniformly bounded by $7+(40/\ln 2)^2 e^{-2}<460$ for all $L>0$, and for $\ell\ge 10$ ($L>22026$) by $8$ (since $(L/20)^4/24 > (L/\ln 2)^2$). Partitioning $[2.62,400]$ into $8$ contiguous subintervals $[a_j,b_j]$ and bounding $\ell^{1/4}\le b_j^{1/4}$ and $L\ge e^{a_j}$ on each subinterval (Certificate~\texttt{C03}) proves $\frac{\ell^{1/4}\log(3+P_4(x))}{L} < \frac{113}{100}$ throughout $[2.62,400]$ (reaching $400^{1/4}/4+o(1)\approx 1.1180$ at $\ell=400$).
+
+\emph{Regime III ($\ell\ge 400$).} For any integer $D\ge 4$, using $J(2,3)=3$, $J(2,4)=1$, and~\eqref{eq:remond-raw} across the $\binom{D-1}{2}-2 < D^2/2$ remaining pairs yields $A_2(x)\le C_D + P_{D+1}(x)$ with
+\begin{equation}
+\label{eq:cd-rem}
+C_D \le 4 + \frac{D^2}{2}\exp\!\big(4D^3\,5^{D^4-64}\big), \qquad P_{D+1}(x) \le (\log_2 x)^2 \exp\!\left(\frac{L}{D+1}\right).
+\end{equation}
+For $\ell\in[400,105400]$, Certificate~\texttt{C04} verifies $12$ contiguous handoff intervals $[\ell_D,\ell'_D]$ for $D=4,5,\ldots,15$. Because $\ell\mapsto\ell-\frac{1}{4}\ln\ell-\frac{1}{2}$ and $\ell\mapsto\frac{\ell^{1/4}}{D+1}$ are both strictly increasing on $[400,\infty)$, certifying $(D^4-64)\ln 5+\ln(4D^3)\le\ell_D-\frac{1}{4}\ln\ell_D-\frac{1}{2}$ at the lower endpoint $\ell_D$ (giving $4D^3\,5^{D^4-64}\le e^{-1/2}T < 0.61T$) and $\frac{(\ell'_D)^{1/4}}{D+1}+10^{-4}<\frac{113}{100}$ at the upper endpoint $\ell'_D$ (with $\frac{\ell_D^{1/4}}{D+1}>0.89>e^{-1/2}$) certifies the entire interval $[\ell_D,\ell'_D]$; since $\log(4+D^2/2+(L/\ln 2)^2)<10^{-150}T$ for $\ell\ge 400$, we obtain $A_2(x)\le\exp(\frac{113}{100}T)$.
+
+For $\ell\ge 105400$, choose the optimal cutoff
+\begin{equation}
+\label{eq:d-opt}
+D(\ell) := \left\lfloor\left(\frac{\ell - \ln\ell + 60\ln 5}{\ln 5}\right)^{1/4}\right\rfloor \ge 16.
+\end{equation}
+Since $60\ln 5<97<105400\le\ell$, we have $\ell-\ln\ell+60\ln 5<2\ell$, so $D^4<2\ell/\ln 5$ and $\ln(4D^3)<\ln 4+\frac{3}{4}\ln(2\ell/\ln 5)$. Combining with $D^4\ln 5\le\ell-\ln\ell+60\ln 5$ yields
+\begin{equation}
+(D^4-64)\ln 5+\ln(4D^3) < \ell-\frac{1}{4}\ln\ell + \left(\ln 4-4\ln 5+\frac{3}{4}\ln\frac{2}{\ln 5}\right) < \ell-\frac{1}{4}\ln\ell-4,
+\end{equation}
+because $\ln 4-4\ln 5+\frac{3}{4}\ln(2/\ln 5)<-4.888<-4$ (Certificate~\texttt{C04}). Hence $4D^3\,5^{D^4-64}<e^{-4}T<0.02T<\frac{\ell^{1/4}}{D+1}T$, while $\log(4+D^2/2+(L/\ln 2)^2)<10^{-150}T$. Meanwhile $D+1>\big(\frac{\ell-\ln\ell+60\ln 5}{\ln 5}\big)^{1/4}$, so
+\begin{equation}
+\frac{\ell^{1/4}}{D+1} < (\ln 5)^{1/4}\left(\frac{\ell}{\ell-\ln\ell+60\ln 5}\right)^{1/4}.
+\end{equation}
+For $105400\le\ell\le e^{60\ln 5}$ we have $\ln\ell\le 60\ln 5$ and hence $\frac{\ell^{1/4}}{D+1}<(\ln 5)^{1/4}$; for $\ell>e^{60\ln 5}>10^{41}$ we have $\ln\ell/\ell<10^{-39}$, so $\frac{\ell^{1/4}}{D+1}<(\ln 5)^{1/4}(1+10^{-39})<1.12634<\frac{113}{100}$. As $\ell\to\infty$ the right-hand side converges to $(\ln 5)^{1/4}$, proving both~\eqref{eq:a2-113} and~\eqref{eq:a2-limsup}.
+
+For~(b), the upper bound $\limsup\le(\ln 5)^{1/4}$ follows from~\eqref{eq:d-opt}. Conversely, fix any $c<(\ln 5)^{1/4}$ and put $\delta:=(\ln 5)/c^4-1>0$. If $D\ge 4$ satisfies $\log(x^{1/(D+1)})\le cT$, then $D+1\ge\ell^{1/4}/c$, so $D\ge(\ell^{1/4}/c)(1-c\ell^{-1/4})$. For all sufficiently large $\ell$, $(1-c\ell^{-1/4})^4(1+\delta)\ge 1+\delta/2$, whence $D^4\ln 5\ge(1+\delta/2)\ell$ (scaling algebra verified in Lean~4 by \nolinkurl{minimax_remond_excess_pos}) and therefore $\log U_{\mathrm{Rem}}(x;D)\ge 5^{D^4-64}\ge 5^{-64}e^{(1+\delta/2)\ell}=5^{-64}L^{1+\delta/2}\gg T$. Thus $\liminf\ge(\ln 5)^{1/4}$, proving~\eqref{eq:minimax-limit}.
+
+For~(c), any $a\in E_H\cap[1,x]$ has $H$ distinct left-half indices $2\le k_1<\dots<k_H$ with $k_{H-1}\ge H$ and $k_H\ge H+1$. Set $D_2=11$ for $H=2$ and $D_3=14$ for $H=3$. If $k_H>D_H$, then $a$ is counted by $P_{D_H+1}(x)\ll x^{1/(D_H+1)}$ ($x^{1/12}$ for $H=2$, $x^{1/15}$ for $H=3$). Otherwise $(k_{H-1},k_H)$ is a pair $H\le r<s\le D_H$. Removing the four completely solved finite pairs $\{(2,3),(2,4),(3,4),(2,5)\}$ (contributing $O(1)$ elements in total), every remaining pair satisfies $rs\ge 12$ for $H=2$ and $rs\ge 15$ for $H=3$ (Lean~4: \nolinkurl{bombieri_pila_H2_exponent_halved}, \nolinkurl{bombieri_pila_H3_exponent_improved}), so Proposition~3.2 of~\cite{LeshemSayag2026} yields~\eqref{eq:bp-sharp}.
+\end{proof}
+
+Figure~\ref{fig:remond} displays the global collapse $2\to 1.13$ across $\ell=\log\log x$ and the razor-sharp minimax cliff at $(\ln 5)^{1/4}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_remond_minimax_collapse.png}
+\caption{Theorem~\ref{thm:remond-minimax}. (a)~Normalized exponent $\ell^{1/4}\log U(x;D^*)/\log x$ across $\ell=\log\log x$: Leshem--Sayag's constant $2$ vs.\ our optimal cutoff $D^*(\ell)$, staying uniformly below $1.13$ for all $x\ge 3$ and converging to $(\ln 5)^{1/4}\approx 1.1263$ (Certificates~\texttt{C02}--\texttt{C04}). (b)~Exact minimax phase cliff at $c=(\ln 5)^{1/4}$ for $\ell=10^4$: any $c<(\ln 5)^{1/4}$ triggers super-exponential blowup of $C_D^{\mathrm{Rem}}$ (Certificate~\texttt{C05}).}
+\label{fig:remond}
+\end{figure}
+
+\section{Theorem 2: Stirling-Centered Falling-Factorial Sandwich and Bias-Free \texorpdfstring{$A_1(x)$}{A\_1(x)} Expansion}
+\label{sec:thm2}
+
+Leshem and Sayag's Proposition~4.1 estimates $\#(T_k\cap[1,x])=(k!x)^{1/k}+O_k(1)$ via $(n-k+1)^k\le(n)_k\le n^k$, which leaves an $O(k)$ width per diagonal and accumulates an unmodeled $-\frac{3}{4}(K-1)(K+2)$ systematic bias when summed over $2\le k\le K$. Centering the falling factorial $(n)_k=n(n-1)\cdots(n-k+1)$ at its exact midpoint $m:=n-\frac{k-1}{2}$ collapses the $O(k)$ uncertainty to an explicit $O(k^2/X_k)$ bracket valid for \emph{all} $k\ge 2$ and $n\ge 2k$.
+
+\begin{theorem}[Stirling-centered falling-factorial sandwich and bias-free $A_1(x)$ expansion]
+\label{thm:centered-sandwich}
+Let $k\ge 2$ be an integer, and for $n\ge 2k$ set $m:=n-\frac{k-1}{2}\ge\frac{3k+1}{2}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Universal two-sided centered sandwich)} For every $k\ge 2$ and every integer $n\ge 2k$,
+\begin{equation}
+\label{eq:centered-sandwich}
+\max\!\left(m^k\!\left(1-\frac{k(k^2-1)}{24 m^2}\right),\ \left(m-\frac{3(k^2-1)}{64 m}\right)^k\right) \le (n)_k < m^k.
+\end{equation}
+(The strict upper bound is formalized constructively in Lean~4 as \nolinkurl{fallFact_strict_upper_centered}, together with the variance identity \nolinkurl{three_mul_sumCenteredSq_exact} and scaled Weierstrass bound \nolinkurl{weierstrass_prod_lower_int}.)
+\item \textbf{(Zero-unknown-constant diagonal counting bracket)} For every $k\ge 2$ and every real $x\ge\binom{2k}{k}$, letting $X_k:=(k!x)^{1/k}$,
+\begin{equation}
+\label{eq:diag-bracket}
+\left\lfloor X_k - \frac{3k-1}{2}\right\rfloor \le \#(T_k\cap[1,x]) \le \left\lfloor X_k - \frac{3k-1}{2} + \frac{3(k^2-1)}{64 X_k}\right\rfloor.
+\end{equation}
+\item \textbf{(Bias-free truncated expansion of $A_1(x)$)} For $K\ge 2$, let $\Delta_K(x):=\sum_{a\le x}(m_K(a)-1)_+$ be the exact multiplicity overcount among $T_2,\ldots,T_K$ (where $m_K(a)=\#\{2\le k\le K : a\in T_k\}$), and set $\widehat{A}_{1,K}(x):=\sum_{k=2}^K(k!x)^{1/k}-\frac{3}{4}(K-1)(K+2)-\Delta_K(x)$. Then for all $x\ge\binom{2K}{K}$,
+\begin{equation}
+\label{eq:union-bias-free}
+-\frac{K-1}{2} \le \#\!\left(\bigcup_{k=2}^K T_k\cap[1,x]\right) - \widehat{A}_{1,K}(x) \le \frac{K-1}{2} + \sum_{k=2}^K\frac{3(k^2-1)}{64(k!x)^{1/k}},
+\end{equation}
+and the remainder $R_K(x):=A_1(x)-\sum_{k=2}^K(k!x)^{1/k}$ in~\cite[Thm.~1.2]{LeshemSayag2026} satisfies $R_K(x)=((K+1)!x)^{1/(K+1)}+O_K(x^{1/(K+2)})$ (so the exponent $1/(K+1)$ and leading coefficient $((K+1)!)^{1/(K+1)}$ are sharp).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), pair symmetric factors in $(n)_k$ around $m=n-\frac{k-1}{2}$: for each $0\le j<\lfloor k/2\rfloor$, putting $\delta_j:=\frac{k-1}{2}-j>0$, we have $(n-j)(n-k+1+j)=(m+\delta_j)(m-\delta_j)=m^2-\delta_j^2<m^2$ (Lean~4: \nolinkurl{four_mul_lt_sq_sum}), while if $k$ is odd the middle factor equals $m$. Hence
+\begin{equation}
+\label{eq:pair-prod}
+(n)_k = m^k\prod_{j=0}^{\lfloor k/2\rfloor-1}\!\left(1-\frac{\delta_j^2}{m^2}\right) < m^k,
+\end{equation}
+where the inequality is strict since $k\ge 2$ ensures at least one factor with $\delta_0=\frac{k-1}{2}>0$ (Lean~4: \nolinkurl{fallFact_strict_upper_centered}). Next, summing squared offsets gives
+\begin{equation}
+\sum_{j=0}^{\lfloor k/2\rfloor-1}\delta_j^2 = \frac{1}{2}\sum_{j=0}^{k-1}\left(\frac{k-1}{2}-j\right)^2 = \frac{k(k^2-1)}{24}
+\end{equation}
+(Lean~4: \nolinkurl{three_mul_sumCenteredSq_exact}). Applying Weierstrass's inequality $\prod(1-u_j)\ge 1-\sum u_j$ for $u_j=\delta_j^2/m^2\in(0,1)$ (Lean~4: \nolinkurl{weierstrass_prod_lower_int}) gives the first lower bound $m^k(1-\frac{k(k^2-1)}{24m^2})\le(n)_k$. For the universal $1/k$-th root lower bound, since $n\ge 2k$ implies $2m=2n-(k-1)\ge 3k+1>3(k-1)$, every $u_j$ satisfies $0<u_j\le(\frac{k-1}{2m})^2<\frac{1}{9}$. On $[0,1/9)$, $\ln(1-u)=-\sum_{r=1}^\infty\frac{u^r}{r}\ge-\frac{u}{1-u}>-\frac{9}{8}u$. Taking logarithms in~\eqref{eq:pair-prod}, dividing by $k$, and using $e^{-v}\ge 1-v$ yields
+\[
+\frac{((n)_k)^{1/k}}{m} \ge \exp\!\left(-\frac{9}{8km^2}\sum_{j=0}^{\lfloor k/2\rfloor-1}\delta_j^2\right) = \exp\!\left(-\frac{3(k^2-1)}{64m^2}\right) \ge 1-\frac{3(k^2-1)}{64m^2},
+\]
+and multiplying by $m$ and raising to the $k$-th power proves~\eqref{eq:centered-sandwich}.
+
+For~(b), let $n_{\max}:=\max\{n\ge 2k : \binom{n}{k}\le x\}$, so $\#(T_k\cap[1,x])=n_{\max}-2k+1$. If $n_*:=\lfloor X_k+\frac{k-1}{2}\rfloor\ge 2k$, then $m_*=n_*-\frac{k-1}{2}\le X_k$, so $(n_*)_k<m_*^k\le X_k^k=k!x$ by~(a), giving $n_{\max}\ge n_*$ and hence $\#(T_k\cap[1,x])\ge\lfloor X_k-\frac{3k-1}{2}\rfloor$. If $n_*<2k$, then $\lfloor X_k-\frac{3k-1}{2}\rfloor\le 0<1\le\#(T_k\cap[1,x])$ since $x\ge\binom{2k}{k}$. For the upper bound, $(n_{\max})_k\le X_k^k$ and~(a) give $m_{\max}-\frac{3(k^2-1)}{64 m_{\max}}\le X_k$. If $m_{\max}\le X_k$ the upper bound in~\eqref{eq:diag-bracket} is trivial; if $m_{\max}>X_k$, then $1/m_{\max}<1/X_k$ immediately gives $m_{\max}<X_k+\frac{3(k^2-1)}{64 X_k}$, hence $n_{\max}\le\lfloor X_k+\frac{k-1}{2}+\frac{3(k^2-1)}{64 X_k}\rfloor$ and~\eqref{eq:diag-bracket} follows.
+
+For~(c), write $\lfloor y\rfloor=y-\frac{1}{2}+\theta(y)$ with $\theta(y)\in(-\frac{1}{2},\frac{1}{2}]$. Then $\lfloor X_k-\frac{3k-1}{2}\rfloor = X_k - \frac{3k}{2}+\theta_k$. Summing over $2\le k\le K$ using $\sum_{k=2}^K\frac{3k}{2}=\frac{3}{4}(K-1)(K+2)$ (equivalently $\sum_{k=2}^K(3k-1)=\frac{1}{2}(K-1)(3K+4)$, Lean~4 \nolinkurl{two_mul_sumOffsetNum}) and subtracting the exact overcount $\Delta_K(x)=\sum_{a\le x}(m_K(a)-1)_+$ yields~\eqref{eq:union-bias-free}. The leading asymptotic of $R_K(x)$ follows by applying~\eqref{eq:diag-bracket} at $k=K+1$ together with $P_{K+2}(x)\ll_K x^{1/(K+2)}$ and $\Delta_{K+1}(x)\ll_{K,\varepsilon}x^\varepsilon$.
+\end{proof}
+
+At $K=4$, the exact finite collision set among $T_2,T_3,T_4$ is $\{120,210,1540,7140\}$ (since $J(2,3)=3$, $J(2,4)=1$, $J(3,4)=0$; Certificate~\texttt{C10}), so $\Delta_4(x)=4$ for all $x\ge 7140$. Certificate~\texttt{C09} confirms that removing $-\frac{27}{2}-\Delta_4(x)$ cuts the truncated-union error from $15.33$--$17.91$ down to $0.16$--$0.41$ at the decade checkpoints $\{10^3,10^4,10^5,10^6\}$, while across all integers $x\in[10^3,10^6]$ the signed error ranges over $[-1.4375,+1.5150]$ (extremized at $x=52325$ and $x=5995$), strictly inside Theorem~\ref{thm:centered-sandwich}(c)'s envelope $[-1.5,\;1.5+\sum_{k=2}^4\frac{3(k^2-1)}{64 X_k}]$ (which equals $+1.5487$ at $x=5995$; Figure~\ref{fig:centered}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_centered_diagonal_a1_error.png}
+\caption{Theorem~\ref{thm:centered-sandwich}. (a)~Exact centered ratio $(n)_k/(n-\frac{k-1}{2})^k$ vs.\ our strict upper bound $1$ and universal lower bound $(1-\frac{3(k^2-1)}{64m^2})^k$ for $k=3,5,8$ (Certificate~\texttt{C07}). (b)~Truncated-union error $\#(\bigcup_{k=2}^4 T_k\cap[1,x])-\text{approx}$ on $[10^3,10^6]$: Leshem--Sayag's bare sum carries a persistent $-17.5$ bias (for $x\ge 7140$), whereas our centered $+\Delta_4$ expansion stays strictly within Theorem~\ref{thm:centered-sandwich}(c)'s envelope (shaded, extrema $[-1.44,+1.52]$; Certificate~\texttt{C09}).}
+\label{fig:centered}
+\end{figure}
+
+\section{Theorem 3: Exact Golden-Ratio Collapse and Sharp \texorpdfstring{$\{0,1\}$}{\{0,1\}} Lind--Singmaster Law}
+\label{sec:thm3}
+
+Recall the Lind--Singmaster Fibonacci family $\mathcal{F}=\{b_i : i\ge 1\}\subseteq E_2$~\cite{Lind1968,Singmaster1975}, where $b_i:=\binom{n_i}{k_i}=\binom{n_i-1}{k_i+1}$ with $n_i:=F_{2i+2}F_{2i+3}$, $k_i:=F_{2i}F_{2i+3}$, and $m_i:=n_i-k_i=F_{2i+1}F_{2i+3}$. Let $L_m=\varphi^m+(-\varphi)^{-m}$ denote the Lucas numbers ($L_0=2,L_1=1$) and $\varphi=(1+\sqrt{5})/2$.
+
+\begin{theorem}[Exact Lucas identities, constant collapse, and sharp $\{0,1\}$ Lind--Singmaster counting law]
+\label{thm:lind-singmaster}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{(Exact Lucas identities and Cassini binomial equality)} For every integer $i\ge 1$,
+\begin{equation}
+\label{eq:lucas-ids}
+5 n_i = L_{4i+5} - 1, \qquad 5 k_i = L_{4i+3} - 4, \qquad 5 m_i = L_{4i+4} + 3,
+\end{equation}
+and $n_i(k_i+1)=m_i(m_i-1)$, certifying $\binom{n_i}{k_i}=\binom{n_i-1}{k_i+1}$ (Lean~4: \nolinkurl{lind_singmaster_three_lucas_identities}, \nolinkurl{lind_singmaster_binomial_ratio}).
+\item \textbf{(Exact $\mathbb{Q}(\sqrt{5})$ collapse of the entropy constant)} Leshem and Sayag's constant $c=\frac{\varphi^5}{5}h(\varphi^{-2})$~\cite[Prop.~A.1]{LeshemSayag2026} (where $h(t)=-t\ln t-(1-t)\ln(1-t)$) simplifies identically to
+\begin{equation}
+\label{eq:c-collapse}
+c = \frac{\varphi^4}{\sqrt{5}}\ln\varphi = \left(\frac{3}{2}+\frac{7}{10}\sqrt{5}\right)\ln\varphi = 1.4750333842\ldots
+\end{equation}
+\item \textbf{(Three-term Robbins--Stirling expansion and sharp $\{0,1\}$ counting law)} For every $i\ge 1$,
+\begin{equation}
+\label{eq:log-bi-3term}
+\log b_i = c\,\varphi^{4i} - 2i\ln\varphi - \frac{1}{2}\ln\!\left(\frac{2\pi\varphi^4}{5}\right) + O(\varphi^{-4i}).
+\end{equation}
+Define $\delta_i:=4i\ln\varphi+\ln c-\ln\ln b_i$. Then $0<\delta_i<4\ln\varphi$ holds for \emph{every} $i\ge 1$, with $\delta_1\approx 0.233166$ and $\delta_i=\frac{2i\ln\varphi}{c\varphi^{4i}}(1+O(i^{-1}))\to 0^+$. Consequently, for \emph{every} real $x\ge b_1=3003$,
+\begin{equation}
+\label{eq:binary-law}
+\#(\mathcal{F}\cap[1,x]) - \left\lfloor\frac{\log\log x - \log c}{4\log\varphi}\right\rfloor \in \{0,1\}
+\end{equation}
+(Lean~4: \nolinkurl{binary_counting_discrepancy_zero_one}). Moreover, the discrepancy equals $1$ on a fraction $\mu_i:=\frac{\delta_i}{4\ln\varphi}=\frac{i}{2c\varphi^{4i}}(1+O(i^{-1}))$ of the $i$-th $\log\log x$ period, so exact floor equality $\#(\mathcal{F}\cap[1,x])=\lfloor\frac{\log\log x-\log c}{4\log\varphi}\rfloor$ holds with $100\%$ asymptotic density in $\log\log x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), by Binet's formula $F_a=(\varphi^a-(-\varphi)^{-a})/\sqrt{5}$, multiplying $5F_{2i+2}F_{2i+3}=(\varphi^{2i+2}-\varphi^{-(2i+2)})(\varphi^{2i+3}+\varphi^{-(2i+3)})=\varphi^{4i+5}-\varphi^{-(4i+5)}-(\varphi-\varphi^{-1})=L_{4i+5}-1$ since $\varphi-\varphi^{-1}=1$. Similarly $5F_{2i}F_{2i+3}=L_{4i+3}-(\varphi^3-\varphi^{-3})=L_{4i+3}-4$ and $5F_{2i+1}F_{2i+3}=L_{4i+4}+(\varphi^2+\varphi^{-2})=L_{4i+4}+3$ (also proved purely inductively in Lean~4 via \nolinkurl{five_fib_product_lucas_joint}). For the binomial equality, $n_i(k_i+1)-m_i(m_i-1)=F_{2i+3}^2(F_{2i+2}F_{2i}-F_{2i+1}^2)+F_{2i+3}(F_{2i+2}+F_{2i+1})=F_{2i+3}^2(-1)+F_{2i+3}^2=0$ by Cassini's identity (Lean~4: \nolinkurl{cassini_even}).
+
+For~(b), since $\varphi^{-2}+\varphi^{-1}=1$, we have $1-\varphi^{-2}=\varphi^{-1}$, whence
+\[
+h(\varphi^{-2}) = -\varphi^{-2}\ln(\varphi^{-2}) - \varphi^{-1}\ln(\varphi^{-1}) = (2\varphi^{-2}+\varphi^{-1})\ln\varphi = (\varphi^{-2}+1)\ln\varphi = \sqrt{5}\,\varphi^{-1}\ln\varphi,
+\]
+using $\varphi^{-2}+1=3-\varphi=\frac{5-\sqrt{5}}{2}=\sqrt{5}\,\frac{\sqrt{5}-1}{2}=\sqrt{5}\,\varphi^{-1}$. Multiplying by $\varphi^5/5$ gives $c=\frac{\varphi^4}{\sqrt{5}}\ln\varphi=(\frac{3}{2}+\frac{7}{10}\sqrt{5})\ln\varphi$ (Certificate~\texttt{C12}).
+
+For~(c), let $P_i:=\frac{\varphi^{4i+5}}{5}$, $Q_i:=\frac{\varphi^{4i+3}}{5}$, $R_i:=\frac{\varphi^{4i+4}}{5}$, so $P_i=Q_i+R_i$. By~\eqref{eq:lucas-ids} and $L_m=\varphi^m+(-1)^m\varphi^{-m}$, we have exact shifts
+\[
+n_i = P_i - \frac{1}{5} - \frac{\varphi^{-(4i+5)}}{5}, \qquad k_i = Q_i - \frac{4}{5} - \frac{\varphi^{-(4i+3)}}{5}, \qquad m_i = R_i + \frac{3}{5} + \frac{\varphi^{-(4i+4)}}{5}.
+\]
+Applying Robbins's two-sided Stirling inequality $\frac{1}{12m+1}<\ln(m!)-(m\ln m-m+\frac{1}{2}\ln(2\pi m))<\frac{1}{12m}$ to $b_i=n_i!/(k_i!m_i!)$ and expanding $n_i\ln n_i-k_i\ln k_i-m_i\ln m_i$ around $(P_i,Q_i,R_i)$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item The leading term is $P_i\ln P_i-Q_i\ln Q_i-R_i\ln R_i=P_i h(\varphi^{-2})=c\,\varphi^{4i}$.
+\item The $O(1)$ linear shift term $(\Delta n)\ln P_i-(\Delta k)\ln Q_i-(\Delta m)\ln R_i$ has $\Delta n-\Delta k-\Delta m=-\frac{1}{5}+\frac{4}{5}-\frac{3}{5}=0$ (canceling all $4i\ln\varphi$ and $\ln 5$ terms!) and leaves exact constant $\frac{-5+12-12}{5}\ln\varphi=-\ln\varphi$.
+\item The Stirling square-root term $-\frac{1}{2}\ln\frac{2\pi k_i m_i}{n_i}=-\frac{1}{2}\ln\frac{2\pi\varphi^{4i+2}}{5}+O(\varphi^{-4i})=-2i\ln\varphi-\frac{1}{2}\ln\frac{2\pi\varphi^2}{5}+O(\varphi^{-4i})$.
+\end{itemize}
+Combining $-\ln\varphi-\frac{1}{2}\ln\frac{2\pi\varphi^2}{5}=-\frac{1}{2}\ln\frac{2\pi\varphi^4}{5}$ establishes~\eqref{eq:log-bi-3term} (with explicit $O(\varphi^{-4i})$ residual verified to $6$ digits for $i=1,\ldots,5$ in Certificate~\texttt{C13}).
+
+To verify $0<\delta_i<4\ln\varphi$ for \emph{all} $i\ge 1$: first note that $b_i=\binom{k_i+m_i}{k_i}$ is strictly increasing for all $i\ge 1$ since both $k_i=F_{2i}F_{2i+3}$ and $m_i=F_{2i+1}F_{2i+3}$ strictly increase with $i$. For $1\le i\le 5$, Certificate~\texttt{C14} rigorously brackets $\delta_1\in(0.2331,0.2332)$, $\delta_2\in(0.0444,0.0445)$, $\delta_3\in(0.00838,0.00839)$, $\delta_4\in(0.00151,0.00152)$, and $\delta_5\in(0.00026,0.00027)$, all strictly inside $(0,4\ln\varphi\approx 1.9248)$. For every $i\ge 6$, $n_i\ge n_6=F_{14}F_{15}=229970$, $k_i\ge k_6=87840$, $m_i\ge m_6=142130$, and $|\Delta n_i|,|\Delta k_i|,|\Delta m_i|<1$. By Taylor's theorem with Lagrange remainder for the strictly convex function $f(t)=t\ln t$ ($f''(t)=1/t>0$) together with Robbins's bounds, the magnitude of the $O(\varphi^{-4i})$ residual in~\eqref{eq:log-bi-3term} is explicitly bounded for all $i\ge 6$ by the sum of four terms: (i)~the $\varphi^{-4i}$ linear-shift term $\le(\ln\varphi)/\varphi^{29}<4.2\times 10^{-7}$; (ii)~the quadratic Taylor remainder $\le\frac{1}{2n_6}+\frac{1}{2k_6}+\frac{1}{2m_6}<1.14\times 10^{-5}$; (iii)~the Stirling square-root shift $\le\frac{1}{2}(\frac{1}{n_6-1}+\frac{1}{k_6-1}+\frac{1}{m_6-1})<1.14\times 10^{-5}$; and (iv)~the Robbins remainder $\le\frac{1}{12n_6}+\frac{1}{12k_6}+\frac{1}{12m_6}<1.9\times 10^{-6}$, totaling $<2.51\times 10^{-5}<10^{-4}$ (certified in exact rational arithmetic in Certificate~\texttt{C14}). Consequently $c\varphi^{4i}-2i\ln\varphi-1.08<\log b_i<c\varphi^{4i}-2i\ln\varphi-1.07<c\varphi^{4i}$ for all $i\ge 6$. Since $2i\ln\varphi+1.08<\frac{1}{2}c\varphi^{4i}$ at $i=6$ (Certificate~\texttt{C14}) and $\varphi^4>6$, this holds for all $i\ge 6$, giving $\frac{1}{2}c\varphi^{4i}<\log b_i<c\varphi^{4i}$ and hence $0<\delta_i<\ln 2<0.694<4\ln\varphi$. Setting $y:=\log\log x-\log c$, $y_i:=\log\log b_i-\log c=4i\ln\varphi-\delta_i\in((i-1)P,iP)$ with $P:=4\ln\varphi$ directly yields~\eqref{eq:binary-law} via \nolinkurl{binary_counting_discrepancy_zero_one}, and $\delta_i=-\ln(1-\frac{2i\ln\varphi+O(1)}{c\varphi^{4i}})=\frac{2i\ln\varphi}{c\varphi^{4i}}(1+O(i^{-1}))$ yields the period-wise failure measure $\mu_i=\frac{\delta_i}{4\ln\varphi}\to 0$.
+\end{proof}
+
+Figure~\ref{fig:ls} illustrates the exact $\{0,1\}$ step-function law and the super-exponential decay $\mu_i\sim\frac{i}{2c\varphi^{4i}}\to 0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_lind_singmaster_binary_law.png}
+\caption{Theorem~\ref{thm:lind-singmaster}. (a)~Exact Lind--Singmaster count $\#(\mathcal{F}\cap[1,x])$ vs.\ $\lfloor g(x)\rfloor$ where $g(x)=(\log\log x-\log c)/(4\log\varphi)$: discrepancy is strictly $\{0,1\}$-valued for all $x\ge 3003$ (Certificate~\texttt{C14}). (b)~Super-exponential collapse of the period-wise failure measure $\mu_i=\delta_i/(4\log\varphi)$ matching $\frac{i}{2c\varphi^{4i}}$ (Certificate~\texttt{C15}).}
+\label{fig:ls}
+\end{figure}
+
+\section{Formal Verification and Reproducibility}
+\label{sec:verify}
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Lean~4.35.0 formalization:} \nolinkurl{lean/PascalSharpDensity.lean} compiles cleanly via \texttt{lake build} in $2.0\,$s with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ custom axioms, and $0$ \texttt{Classical.choice} across all $17$ audited theorems: \nolinkurl{four_mul_eq_sq_sub_sq}, \nolinkurl{four_mul_lt_sq_sum}, \nolinkurl{fallFact_add_two}, \nolinkurl{fallFact_strict_upper_centered}, \nolinkurl{three_mul_sumShiftSq}, \nolinkurl{three_mul_sumCenteredSq_exact}, \nolinkurl{weierstrass_prod_lower_int}, \nolinkurl{two_mul_sumOffsetNum}, \nolinkurl{cassini_even}, \nolinkurl{lind_singmaster_binomial_ratio}, \nolinkurl{five_fib_product_lucas_joint}, \nolinkurl{lind_singmaster_three_lucas_identities}, \nolinkurl{bombieri_pila_H2_exponent_halved}, \nolinkurl{bombieri_pila_H3_exponent_improved}, \nolinkurl{first_e2_collisions_exact}, \nolinkurl{minimax_remond_excess_pos}, and \nolinkurl{binary_counting_discrepancy_zero_one}.
+\item \textbf{AST-audited zero-float rational verifier:} \nolinkurl{verification/verify_paper101.py} computes all logarithms, exponentials, $k$-th roots, $\pi$, $\varphi$, and Robbins--Stirling brackets in exact \texttt{Fraction} arithmetic, passes a strict AST zero-float hygiene gate, and emits $16$ SHA-256 certificates (\texttt{C01}--\texttt{C16}) under protocol \texttt{PASCAL-SHARP-DENSITY-1.0}.
+\item \textbf{Adversarial pytest suite:} \nolinkurl{tests/test_verify_paper101.py} passes $56/56$ tests in $0.19\,$s, including $30$ adversarial forgery/mutation checks (wrong R\'emond cutoffs, sub-minimax constants $c<(\ln 5)^{1/4}$, excluded solved pairs, out-of-range diagonal thresholds, Cassini perturbation, SHA-256 tampering, and AST float-rejection tests) plus an on-disk certificate digest integrity check.
+\end{itemize}
+
+\paragraph{AI Assistance Disclosure.}
+In accordance with transparent scientific disclosure practices, Google Antigravity assisted with Lean~4 proof engineering, zero-float rational interval verification scripting, figure generation, and LaTeX typesetting. All mathematical definitions, theorems, proofs, formalization checks, and final manuscript claims were reviewed and validated by the sole author, Lluis Eriksson.
+
+\appendix
+\section{Self-Contained Verification Tables and Certificate Ledger}
+\label{app:certs}
+
+To enable full verification directly from this manuscript without external files, Table~\ref{tab:ls-exact} tabulates our zero-float Robbins--Stirling verification of Theorem~\ref{thm:lind-singmaster} for $i=1,\ldots,5$, and Table~\ref{tab:cert-ledger} lists all $16$ SHA-256 certificate digests.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-float Robbins--Stirling verification of Theorem~\ref{thm:lind-singmaster} for $i=1,\ldots,5$ (Certificates \texttt{C11}, \texttt{C13}--\texttt{C15}). Exact constant shift $-\frac{1}{2}\ln(2\pi\varphi^4/5)=-1.07664322\ldots$, period $4\ln\varphi=1.92484730\ldots$.}
+\label{tab:ls-exact}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$i$ & $n_i=F_{2i+2}F_{2i+3}$ & $k_i=F_{2i}F_{2i+3}$ & $\log b_i$ & $r_i=\log b_i-\mathrm{asymp}$ & $\delta_i$ & $\mu_i=\delta_i/(4\ln\varphi)$ \\
+\midrule
+$1$ & $15$ & $5$ & $8.007367$ & $-0.063595$ & $0.233166$ & $0.121135$ \\
+$2$ & $104$ & $39$ & $66.284242$ & $-0.009439$ & $0.044423$ & $0.023079$ \\
+$3$ & $714$ & $272$ & $470.990874$ & $-0.001381$ & $0.008384$ & $0.004356$ \\
+$4$ & $4895$ & $1869$ & $3250.471471$ & $-0.000202$ & $0.001514$ & $0.000787$ \\
+$5$ & $33552$ & $12815$ & $22306.941116$ & $-0.000029$ & $0.000264$ & $0.000137$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verified SHA-256 certificate ledger under protocol \texttt{PASCAL-SHARP-DENSITY-1.0} (manifest hash \texttt{16ea5a22fb4a\dots ed5}).}
+\label{tab:cert-ledger}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\textbf{ID} & \textbf{Verified Claim} & \textbf{SHA-256 Prefix} \\
+\midrule
+\texttt{C01} & Zero-float rational brackets for $(\ln 5)^{1/4},\varphi,\ln\varphi,\pi,c_{\mathrm{LS}}$ & \texttt{a5cc0a5a5ba4e183} \\
+\texttt{C02} & Exhaustive $E_2\cap[1,10^6]$ ($7$ elements, max ratio $<0.24<1.13$) & \texttt{a418e74ec1331ca7} \\
+\texttt{C03} & Thm.~\ref{thm:remond-minimax}(a) medium range $\ell\in[2.62,400]$ via $3+P_4(x)$ & \texttt{ff7e25ccb865142d} \\
+\texttt{C04} & Thm.~\ref{thm:remond-minimax}(a) R\'emond handoffs $D=4\dots 15$ + $\ell\ge 105400$ lock & \texttt{16e1bc86ad54bffe} \\
+\texttt{C05} & Thm.~\ref{thm:remond-minimax}(b) exact minimax blowup below $(\ln 5)^{1/4}\approx 1.1263375$ & \texttt{2256472b42ab7bf4} \\
+\texttt{C06} & Thm.~\ref{thm:remond-minimax}(c) Bombieri--Pila halving $H=2$ ($1/6\to 1/12$), $H=3$ ($1/12\to 1/15$) & \texttt{34f38a64d13fdc31} \\
+\texttt{C07} & Thm.~\ref{thm:centered-sandwich}(a) centered falling-factorial sandwich ($2\le k\le 12$) & \texttt{07db35ad195c45b4} \\
+\texttt{C08} & Thm.~\ref{thm:centered-sandwich}(b) non-asymptotic diagonal bracket ($30$ $(k,x)$ pairs) & \texttt{64e4a8025c31b12e} \\
+\texttt{C09} & Thm.~\ref{thm:centered-sandwich}(c) $K=4$ union error: $<0.42$ at $10^k$, $[-1.44,+1.52]$ on $[10^3,10^6]$ & \texttt{693449aca99f7b3c} \\
+\texttt{C10} & Exact finite collisions $J(2,3)=3,J(2,4)=1,J(3,4)=0,J(2,5)=2,\Delta_5(10^6)=6$ & \texttt{40ad7063d1f2fc7e} \\
+\texttt{C11} & Thm.~\ref{thm:lind-singmaster}(a) exact Lucas identities \& binomial equality ($i=1\dots 20$) & \texttt{18199efc65b2b1bd} \\
+\texttt{C12} & Thm.~\ref{thm:lind-singmaster}(b) exact $\mathbb{Q}(\sqrt{5})$ collapse $c=(\frac{3}{2}+\frac{7}{10}\sqrt{5})\ln\varphi$ & \texttt{ef470372335e0c59} \\
+\texttt{C13} & Thm.~\ref{thm:lind-singmaster}(c) three-term Robbins--Stirling expansion ($i=1\dots 5$) & \texttt{5dba39ed2f6583fe} \\
+\texttt{C14} & Thm.~\ref{thm:lind-singmaster}(c) sharp $\{0,1\}$ law ($\forall x\ge 3003$, incl.\ $i\ge 6$ bound) & \texttt{cc3ce46af2b5aef7} \\
+\texttt{C15} & Thm.~\ref{thm:lind-singmaster}(c) super-exponential decay of period failure measure $\mu_i\to 0$ & \texttt{644088d458d34e45} \\
+\texttt{C16} & Exact correspondence ledger to Leshem \& Sayag (\texttt{arXiv:2611.34736v1}) & \texttt{5a155a2aad9d9a90} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{12}
+
+\bibitem{LeshemSayag2026}
+A.~Leshem and E.~Sayag,
+\emph{On the density of repeated entries in Pascal's triangle},
+arXiv:2611.34736v1, 25~November 2026.
+
+\bibitem{Abbott1974}
+H.~L.~Abbott, P.~Erd\H{o}s, and D.~Hanson,
+\emph{On the number of times an integer occurs as a binomial coefficient},
+Amer.\ Math.\ Monthly \textbf{81}, 256--261, 1974.
+
+\bibitem{Avanesov1966}
+E.~T.~Avanesov,
+\emph{Solution of a problem on figurate numbers},
+Acta Arith.\ \textbf{12}, 409--420, 1966/67.
+
+\bibitem{BeukersShoreyTijdeman1999}
+F.~Beukers, T.~N.~Shorey, and R.~Tijdeman,
+\emph{Irreducibility of polynomials and arithmetic progressions with equal products of terms},
+Number Theory in Progress, Vol.~1, de Gruyter, Berlin, 11--26, 1999.
+
+\bibitem{BombieriPila1989}
+E.~Bombieri and J.~Pila,
+\emph{The number of integral points on arcs and ovals},
+Duke Math.\ J.\ \textbf{59}, 337--357, 1989.
+
+\bibitem{Bugeaud2008}
+Y.~Bugeaud, M.~Mignotte, S.~Siksek, M.~Stoll, and Sz.~Tengely,
+\emph{Integral points on hyperelliptic curves},
+Algebra Number Theory \textbf{2}, 859--885, 2008.
+
+\bibitem{deWeger1996}
+B.~M.~M.~de Weger,
+\emph{A binomial Diophantine equation},
+Quart.\ J.\ Math.\ Oxford Ser.~(2) \textbf{47}, 221--231, 1996.
+
+\bibitem{deWeger1997}
+B.~M.~M.~de Weger,
+\emph{Equal binomial coefficients: Some elementary considerations},
+J.\ Number Theory \textbf{63}, 373--386, 1997.
+
+\bibitem{Kane2007}
+D.~M.~Kane,
+\emph{Improved bounds on the number of ways of expressing $t$ as a binomial coefficient},
+Integers \textbf{7}, Paper A53, 2007.
+
+\bibitem{Lind1968}
+D.~A.~Lind,
+\emph{The quadratic field $\mathbb{Q}(\sqrt{5})$ and a certain Diophantine equation},
+Fibonacci Quart.\ \textbf{6}, 86--93, 1968.
+
+\bibitem{MRSTT2022}
+K.~Matom\"aki, M.~Radziwi\l\l, X.~Shao, T.~Tao, and J.~Ter\"av\"ainen,
+\emph{Singmaster's conjecture in the interior of Pascal's triangle},
+Q.\ J.\ Math.\ \textbf{73}, 1137--1177, 2022.
+
+\bibitem{Pinter1995}
+\'A.~Pint\'er,
+\emph{A note on the Diophantine equation $\binom{x}{4}=\binom{y}{2}$},
+Publ.\ Math.\ Debrecen \textbf{47}, 411--415, 1995.
+
+\bibitem{Remond2010}
+G.~R\'emond,
+\emph{Nombre de points rationnels des courbes},
+Proc.\ London Math.\ Soc.\ (3) \textbf{101}, 759--794, 2010.
+
+\bibitem{Singmaster1971}
+D.~Singmaster,
+\emph{How often does an integer occur as a binomial coefficient?},
+Amer.\ Math.\ Monthly \textbf{78}, 385--386, 1971.
+
+\bibitem{Singmaster1975}
+D.~Singmaster,
+\emph{Repeated binomial coefficients and Fibonacci numbers},
+Fibonacci Quart.\ \textbf{13}, 295--298, 1975.
+
+\end{thebibliography}
+
+\end{document}

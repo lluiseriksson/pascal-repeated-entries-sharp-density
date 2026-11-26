@@ -1,0 +1,39 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C14",
+  "title": "Theorem 3(c) exact sharp {0,1}-valued Lind-Singmaster counting law for ALL x >= 3003 (incl. certified i>=6 bound)",
+  "data": {
+    "period_4_ln_phi_lo_dec": "1.92484730",
+    "delta_upper_all_i_ge_6_dec": "0.69314718",
+    "tail_err_i_ge_6_upper_dec": "0.00002508",
+    "verified_i_1_to_5": [
+      {
+        "i": 1,
+        "delta_i_lo_dec": "0.233126",
+        "delta_i_hi_dec": "0.233172"
+      },
+      {
+        "i": 2,
+        "delta_i_lo_dec": "0.044422",
+        "delta_i_hi_dec": "0.044423"
+      },
+      {
+        "i": 3,
+        "delta_i_lo_dec": "0.008383",
+        "delta_i_hi_dec": "0.008383"
+      },
+      {
+        "i": 4,
+        "delta_i_lo_dec": "0.001514",
+        "delta_i_hi_dec": "0.001514"
+      },
+      {
+        "i": 5,
+        "delta_i_lo_dec": "0.000263",
+        "delta_i_hi_dec": "0.000263"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "cc3ce46af2b5aef72d85843889980a71043fd69f413283ea039c11977e3eeb84"
+}

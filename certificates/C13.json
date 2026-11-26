@@ -1,0 +1,48 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C13",
+  "title": "Theorem 3(c) exact three-term Robbins-Stirling expansion of log(b_i) verified for i=1..5",
+  "data": {
+    "const_shift_lo_dec": "-1.07664322",
+    "const_shift_hi_dec": "-1.07664322",
+    "rows": [
+      {
+        "i": 1,
+        "log_bi_lo_dec": "8.007312",
+        "asymp_lo_dec": "8.070962",
+        "residual_lo_dec": "-0.063649",
+        "residual_hi_dec": "-0.063277"
+      },
+      {
+        "i": 2,
+        "log_bi_lo_dec": "66.284241",
+        "asymp_lo_dec": "66.293680",
+        "residual_lo_dec": "-0.009439",
+        "residual_hi_dec": "-0.009432"
+      },
+      {
+        "i": 3,
+        "log_bi_lo_dec": "470.990873",
+        "asymp_lo_dec": "470.992254",
+        "residual_lo_dec": "-0.001380",
+        "residual_hi_dec": "-0.001380"
+      },
+      {
+        "i": 4,
+        "log_bi_lo_dec": "3250.471471",
+        "asymp_lo_dec": "3250.471672",
+        "residual_lo_dec": "-0.000201",
+        "residual_hi_dec": "-0.000201"
+      },
+      {
+        "i": 5,
+        "log_bi_lo_dec": "22306.941115",
+        "asymp_lo_dec": "22306.941144",
+        "residual_lo_dec": "-0.000029",
+        "residual_hi_dec": "-0.000029"
+      }
+    ]
+  },
+  "verified": true,
+  "sha256": "5dba39ed2f6583fede233cb704e5a95fbd537752f0af9f039ad4a2417e91c914"
+}

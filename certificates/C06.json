@@ -1,0 +1,31 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C06",
+  "title": "Theorem 1(c) Bombieri-Pila effective exponent sharpening: H=2 (1/6 -> 1/12), H=3 (1/12 -> 1/15)",
+  "data": {
+    "excluded_solved_pairs": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "checked_H2_pairs": 402,
+    "min_rs_H2": 12,
+    "checked_H3_pairs": 377,
+    "min_rs_H3": 15
+  },
+  "verified": true,
+  "sha256": "34f38a64d13fdc31d1d6ff9aa90737b8b11f9fea2edff36df72cb6934a81e011"
+}

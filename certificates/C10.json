@@ -1,0 +1,14 @@
+{
+  "protocol": "PASCAL-SHARP-DENSITY-1.0",
+  "certificate_id": "C10",
+  "title": "Exact finite collision witnesses J(2,3)=3, J(2,4)=1, J(3,4)=0, J(2,5)=2 and Delta_5(10^6)=6",
+  "data": {
+    "J_2_3": 3,
+    "J_2_4": 1,
+    "J_3_4": 0,
+    "J_2_5": 2,
+    "Delta_5_at_1e6": 6
+  },
+  "verified": true,
+  "sha256": "40ad7063d1f2fc7edee5af6315540884caddb0656908e50c5a0fec7186acaa8e"
+}
